@@ -11,7 +11,11 @@ userPostRouter.post(
   userPostController.createPost,
 );
 
-userPostRouter.get("/profile/posts", isAuth, userPostController.getPosts);
+userPostRouter.get(
+  "/profile/posts/:userId",
+  isAuth,
+  userPostController.getPosts,
+);
 
 userPostRouter.delete(
   "/profile/post/delete",
@@ -32,5 +36,7 @@ userPostRouter.get(
   isAuth,
   userPostController.getPostAnalytics,
 );
+
+userPostRouter.get("/post/:otherUserId", userPostController.getOtherUsersPosts);
 
 module.exports = userPostRouter;

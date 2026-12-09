@@ -9,7 +9,7 @@ import { FaRegCommentDots } from "react-icons/fa";
 import { RiSendPlaneFill } from "react-icons/ri";
 import { BiSolidLike } from "react-icons/bi";
 import profileImg from "../../images/ProfileImg.png";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import { PostContent } from "./PostContent";
 
 export const PostCard = ({ post, userData, setAllPosts }) => {

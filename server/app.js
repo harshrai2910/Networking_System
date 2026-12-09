@@ -15,6 +15,7 @@ app.use(express.urlencoded({ extended: true }));
 app.use(cors({ origin: process.env.FRONTEND_URL, credentials: true }));
 
 app.use(express.json());
+app.get("/health", (req, res) => res.status(200).send("ok"));
 
 const store = new MongoDBStore({
   uri: DATA_PATH,

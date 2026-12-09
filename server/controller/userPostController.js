@@ -51,8 +51,11 @@ exports.createPost = async (req, res, next) => {
 };
 
 exports.getPosts = async (req, res, next) => {
-  const id = req.session.user.userId;
-  const posts = await UserPost.find({ UserId: id }).sort({ createdAt: -1 });
+  const { userId } = req.params;
+
+  const posts = await UserPost.find({ UserId: userId })
+    .populate("UserId")
+    .sort({ createdAt: -1 });
 
   return res.status(200).json({ post: posts });
 };
@@ -160,4 +163,10 @@ exports.getPostAnalytics = async (req, res, _) => {
       .status(500)
       .json({ msg: "error occured in fetching post analytics" });
   }
+};
+
+exports.getOtherUsersPosts = async (req, res, next) => {
+  const { otherUserId } = req.params;
+  const allPosts = await UserPost.find({ UserId: otherUserId });
+  res.json(allPosts);
 };

@@ -5,7 +5,7 @@ import { getAllPostsFromServer } from "../../services/userPostLinkServices";
 import { Sm_loader } from "../Sm_Loader";
 import InfiniteScroll from "react-infinite-scroll-component";
 
-export const ShowAllPost = ({ AllPosts, userData, setAllPosts }) => {
+export const ShowAllPost = ({ userData, AllPosts, setAllPosts }) => {
   const [skip, setSkip] = useState(5);
   const [hasMore, setHasMore] = useState(true);
   const [loader, setLoader] = useState(false);
@@ -19,6 +19,8 @@ export const ShowAllPost = ({ AllPosts, userData, setAllPosts }) => {
       setLoader(false);
     });
   };
+
+  console.log("All Post");
 
   useEffect(() => {
     if (AllPosts) {

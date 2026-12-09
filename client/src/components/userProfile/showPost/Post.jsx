@@ -4,11 +4,12 @@ import { ShowPost } from "./ShowPost";
 import { useEffect } from "react";
 import { getPostFromServer } from "../../../services/userPostLinkServices";
 import { Analytics } from "../../dashboard/Analytics";
+import { useParams } from "react-router-dom";
 
 export const Post = ({ userData, posts, setPost, profileAnalytics }) => {
   useEffect(() => {
     try {
-      getPostFromServer().then((result) => {
+      getPostFromServer({ userId: userData._id }).then((result) => {
         setPost(result?.post);
       });
     } catch (err) {
@@ -26,7 +27,7 @@ export const Post = ({ userData, posts, setPost, profileAnalytics }) => {
           transition={{ duration: 0.5 }}
           className="w-6xl grid grid-cols-1 md:grid-cols-4 md:gap-4"
         >
-          <div className="hidden md:block md:col-span-1">
+          <div className="hidden md:block md:col-span-1 sticky top-15 h-fit">
             <div className="border border-slate-200 rounded-lg p-6 shadow-sm bg-white mb-3">
               <ProfileServices userData={userData} />
             </div>
@@ -36,7 +37,7 @@ export const Post = ({ userData, posts, setPost, profileAnalytics }) => {
               <ShowPost userData={userData} posts={posts} setPost={setPost} />
             </div>
           </div>
-          <div className="hidden md:block md:col-span-1">
+          <div className="hidden md:block md:col-span-1 sticky top-15 h-fit">
             <div className="border border-slate-200 rounded-lg p-6 shadow-sm bg-white mb-3">
               <Analytics
                 userData={userData}

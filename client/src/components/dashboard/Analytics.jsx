@@ -1,7 +1,4 @@
-import { useEffect } from "react";
-import { useState } from "react";
 import { Link } from "react-router-dom";
-import { getPostFromServer } from "../../services/userPostLinkServices";
 
 export const Analytics = ({ userData, profileAnalytics }) => {
   return (

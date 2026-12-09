@@ -29,7 +29,7 @@ export const ShowPost = ({ userData, posts, setPost }) => {
 
   useEffect(() => {
     if (isPost) {
-      getPostFromServer().then((result) => {
+      getPostFromServer({ userId: userData._id }).then((result) => {
         setPost(result?.post);
         setIsPost(false);
       });

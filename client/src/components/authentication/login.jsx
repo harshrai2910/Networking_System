@@ -11,7 +11,6 @@ export const Login = ({ handleLoginData, loginErr }) => {
 
   const onSubmit = (data) => {
     if (data.identifier == "" || data.password == "") {
-      console.log("this field is required");
       return;
     }
 

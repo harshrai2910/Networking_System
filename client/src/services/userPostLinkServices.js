@@ -16,8 +16,8 @@ export const createPostFromServer = async (data) => {
   return await response.json();
 };
 
-export const getPostFromServer = async () => {
-  const response = await fetch(`${API_URL}/api/user/profile/posts`, {
+export const getPostFromServer = async ({ userId }) => {
+  const response = await fetch(`${API_URL}/api/user/profile/posts/${userId}`, {
     credentials: "include",
   });
 

@@ -92,7 +92,6 @@ export const Signup = () => {
 
     if (UserStatus) return;
 
-    console.log(UserStatus);
     const password = passRef.current.value.trim();
     if (password.length < 8) {
       passRefErr.current.style.display = "block";

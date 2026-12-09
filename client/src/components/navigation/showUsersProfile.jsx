@@ -22,7 +22,6 @@ export const UserSearchProfile = ({
       setSearchResultData(result);
     });
     getNetworkStatusFromServer({ id: userId }).then((data) => {
-      console.log(data);
       setRelationship(data.relationship);
     });
   }, []);
@@ -34,6 +33,8 @@ export const UserSearchProfile = ({
       });
     });
   };
+
+  console.log(searchResultData);
 
   const Links = [
     {
@@ -157,7 +158,7 @@ export const UserSearchProfile = ({
 
                 <div className="flex items-center justify-center border-t border-slate-300 mt-2 font-medium">
                   <Link
-                    to="/profile/post"
+                    to={`/profile/post/${searchResultData._id}`}
                     className="flex items-center justify-center gap-2 cursor-pointer text-slate-700 px-20 py-2"
                   >
                     Show all posts
@@ -203,19 +204,7 @@ export const UserSearchProfile = ({
                 ))}
               </div>
             </div>
-            {/**-------------------------Add this later------------------------------------- */}
-            {/* <div className="border rounded-lg p-4 border-slate-200 shadow-sm bg-white mb-3">
-              <div className="flex items-center justify-between">
-                <h1 className="text-lg font-medium">Public profile & URL</h1>
-              </div>
-              <a
-                href={`${searchResultData?.links?.linkedin}`}
-                target="_blank"
-                className="text-xs border-none text-gray-500"
-              >
-                {searchResultData?.links?.linkedin}
-              </a>
-            </div> */}
+
             <div className="border md:rounded-lg p-4 border-slate-300 shadow-sm bg-white mb-3">
               <div className="flex items-center justify-between">
                 <h1 className="text-lg font-medium">Contact</h1>

@@ -30,8 +30,8 @@ exports.postRequestToConnect = async (req, res, _) => {
     } else if (connection.status === "pending") {
       return res.status(200).json({ status: "pending" });
     }
-  } catch (exception) {
-    console.log("error while following, error: ", exception);
+  } catch (err) {
+    console.log("error while following, error: ", err);
     return res.status(500).json({ status: "can't send invite" });
   }
 };

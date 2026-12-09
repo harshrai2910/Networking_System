@@ -21,6 +21,7 @@ import { LandingPage } from "./components/landing/LandingPage";
 import { ProfileViewers } from "./components/userProfile/profile/ProfileViewers";
 import { getProfileAnalytics } from "./services/userPostLinkServices";
 import { NotFound } from "./components/NotFound";
+import OtherUsersPosts from "./components/navigation/OtherUsersPosts";
 
 function App() {
   const [isLogin, setIsLogin] = useState(false);
@@ -129,6 +130,11 @@ function App() {
                       profileAnalytics={profileAnalytics}
                     />
                   }
+                />
+
+                <Route
+                  path="/profile/post/:otherUserId"
+                  element={<OtherUsersPosts />}
                 />
 
                 <Route

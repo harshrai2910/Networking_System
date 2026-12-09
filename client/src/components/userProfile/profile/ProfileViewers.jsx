@@ -12,7 +12,6 @@ export const ProfileViewers = ({ userData }) => {
     });
   }, []);
 
-  console.log(profileViewers);
   return (
     <>
       <div className="flex justify-center md:px-3 sm:px-6 lg:px-8 mt-15 mb-3 ">

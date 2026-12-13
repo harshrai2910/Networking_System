@@ -34,8 +34,6 @@ export const UserSearchProfile = ({
     });
   };
 
-  console.log(searchResultData);
-
   const Links = [
     {
       link: searchResultData?.links?.github,

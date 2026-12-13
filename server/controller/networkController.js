@@ -109,9 +109,7 @@ exports.patchRejectedRequestData = async (req, res, _) => {
     if (!connection) {
       return res.status(404).json({ status: "Request not found" });
     }
-
-    console.log("reject status");
-
+    
     return res.status(200).json({ status: "Rejected" });
   } catch (error) {
     console.log(error);

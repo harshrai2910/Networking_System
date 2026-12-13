@@ -170,7 +170,7 @@ export const Navbar = ({
                 aria-label={label}
                 className={({ isActive }) =>
                   `flex flex-1 h-full items-center justify-center text-2xl ${
-                    isActive ? "text-blue-600" : "text-gray-500"
+                    isActive ? "text-gray-900" : "text-gray-500"
                   }`
                 }
               >

@@ -1,4 +1,3 @@
-import { motion } from "motion/react";
 import { useForm } from "react-hook-form";
 import { createPostFromServer } from "../../../services/userPostLinkServices";
 import { useNavigate } from "react-router-dom";
@@ -10,7 +9,7 @@ import { IoImages } from "react-icons/io5";
 import { AiOutlineInfoCircle } from "react-icons/ai";
 
 export const CreatePost = ({ setPost, userData }) => {
-  const { register, handleSubmit, reset, watch } = useForm();
+  const { register, handleSubmit, watch } = useForm();
   const navigate = useNavigate();
   const [disabled, setDisabled] = useState(false);
   const postImage = watch("postImage");
@@ -36,12 +35,7 @@ export const CreatePost = ({ setPost, userData }) => {
 
   return (
     <div className="flex items-center justify-center mt-15">
-      <motion.div
-        initial={{ opacity: 0, x: 20 }}
-        animate={{ opacity: 1, x: 0 }}
-        transition={{ duration: 0.5 }}
-        className="md:w-3xl w-xl mx-auto p-3 mt-2 bg-white md:rounded-lg md:shadow-md border border-gray-200"
-      >
+      <div className="md:w-3xl w-xl mx-auto p-3 mt-2 bg-white md:rounded-lg md:shadow-md border border-gray-200">
         <div className="flex items-baseline justify-between">
           <h1 className="text-2xl font-bold mb-4 text-gray-800">Create Post</h1>
         </div>
@@ -124,7 +118,7 @@ export const CreatePost = ({ setPost, userData }) => {
             )}
           </div>
         </form>
-      </motion.div>
+      </div>
     </div>
   );
 };

@@ -13,51 +13,57 @@ import {
   getPostFromServer,
 } from "../../../services/userPostLinkServices";
 import { PostContent } from "../../dashboard/PostContent";
+import FetchLoader from "../../FetchLoader";
 
-export const ShowPost = ({ userData, posts, setPost }) => {
+export const ShowPost = ({ userData, posts, setPost, fetchloader }) => {
   const [activePost, setActivePost] = useState(null);
-  const [isPost, setIsPost] = useState(false);
   const [loader, setLoader] = useState(false);
 
   const handleDeletePost = async (delId) => {
     setLoader(true);
-    deletePostFromServer({ delId: delId }).then((result) => {
-      setIsPost(true);
-      setLoader(false);
-    });
-  };
 
-  useEffect(() => {
-    if (isPost) {
-      getPostFromServer({ userId: userData._id }).then((result) => {
-        setPost(result?.post);
-        setIsPost(false);
-      });
+    try {
+      const result = await deletePostFromServer({ delId });
+
+      if (result.success) {
+        setPost((prev) => prev.filter((post) => post._id !== delId));
+        setActivePost(null);
+        console.log(posts);
+      } else {
+        alert("Got error while deleting the post");
+      }
+    } catch (error) {
+      console.error(error);
+      alert("Something went wrong");
+    } finally {
+      setLoader(false);
     }
-  }, [isPost]);
+  };
 
   return (
     <>
       <div className="flex flex-col md:gap-4 gap-2">
         <h1 className="font-medium text-xl hidden md:block">All Activity</h1>
 
-        {posts?.length === 0 && (
+        {fetchloader && <FetchLoader />}
+
+        {posts?.length === 0 && !fetchloader && (
           <div>
             <h1 className="font-medium text-sm text-gray-500">
               No post created Yet
             </h1>
           </div>
         )}
-        {posts?.map((post, index) => (
+        {posts?.map((post) => (
           <div
-            key={index}
+            key={post._id}
             className="flex flex-col gap-2 sm:border border-y border-slate-300 sm:rounded-lg sm:shadow-xs bg-white"
           >
             <div className="flex gap-2 items-center py-4 px-2">
               <div className="flex justify-between">
                 <img
-                  src={`${userData.profile ? userData.profile : profileImg}`}
-                  alt=""
+                  src={userData.profile || profileImg}
+                  alt="Profile"
                   className="h-10 w-10 sm:h-15 sm:w-15 rounded-full object-cover shadow-sm"
                 />
               </div>
@@ -86,6 +92,7 @@ export const ShowPost = ({ userData, posts, setPost }) => {
                     {activePost === post._id && (
                       <div className="absolute top-6 right-0 p-1 w-30 bg-white flex flex-col gap-1 border border-slate-300 shadow-lg rounded-lg">
                         <button
+                          disabled={loader}
                           onClick={() => handleDeletePost(post._id)}
                           className="border-none hover:bg-slate-100 py-3 w-full transition-all cursor-pointer"
                         >

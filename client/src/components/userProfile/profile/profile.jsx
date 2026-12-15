@@ -8,11 +8,16 @@ import { Contact } from "./contact";
 import { UserPost } from "./post";
 import { ProfileAnalytics } from "./ProfileAnalytics";
 
-export const Profile = ({ userData, setUserData, profileAnalytics }) => {
+export const Profile = ({
+  userData,
+  setUserData,
+  profileAnalytics,
+  handleLogout,
+}) => {
   const skills = userData.skills;
   const achievement = userData.achievements;
   return (
-    <div className="flex justify-center md:px-3 sm:px-6 lg:px-8 mt-15 mb-3 sm:mb-20">
+    <div className="flex justify-center md:px-3 sm:px-6 lg:px-8 mt-2 lg:mt-15 mb-15">
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
@@ -21,7 +26,11 @@ export const Profile = ({ userData, setUserData, profileAnalytics }) => {
       >
         <div className="lg:col-span-8 flex flex-col md:gap-3 gap-2">
           <div className="border border-slate-300 md:rounded-lg p-4 sm:p-5 md:shadow-sm shadow-xs bg-white">
-            <UserProfile userData={userData} setUserData={setUserData} />
+            <UserProfile
+              userData={userData}
+              setUserData={setUserData}
+              handleLogout={handleLogout}
+            />
           </div>
 
           <div className="border border-slate-300 md:rounded-lg p-4 sm:p-5 md:shadow-sm shadow-xs bg-white">

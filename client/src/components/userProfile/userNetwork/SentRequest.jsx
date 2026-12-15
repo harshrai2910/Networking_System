@@ -1,15 +1,18 @@
 import { Link } from "react-router-dom";
 import ProfileImg from "../../../images/ProfileImg.png";
 import React from "react";
+import FetchLoader from "../../FetchLoader";
 
-export const SentRequest = ({ sentRequest, handleWithdraw }) => {
+export const SentRequest = ({ sentRequest, handleWithdraw, fetchloader }) => {
   return (
     <>
       <h1 className="text-2xl font-medium mb-5">
         Invite Sent ({sentRequest.length || 0})
       </h1>
 
-      {sentRequest.length === 0 ? (
+      {fetchloader && <FetchLoader />}
+
+      {sentRequest.length === 0 && !fetchloader ? (
         <p className="text-sm text-gray-500">No request sent</p>
       ) : (
         sentRequest.map((data, index) => (

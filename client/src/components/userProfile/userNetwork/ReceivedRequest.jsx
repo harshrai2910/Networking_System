@@ -4,19 +4,24 @@ import { IoCheckmark } from "react-icons/io5";
 import ProfileImg from "../../../images/ProfileImg.png";
 import { Sm_loader } from "../../Sm_Loader";
 import { Link } from "react-router-dom";
+import FetchLoader from "../../FetchLoader";
 
 export const ReceivedRequest = ({
   receivedRequest,
   handleAccept,
   handleReject,
   isloader,
+  fetchloader,
 }) => {
   return (
     <>
       <h1 className="text-2xl font-medium mb-5">
         Invite Received ({receivedRequest.length || 0})
       </h1>
-      {receivedRequest.length === 0 ? (
+
+      {fetchloader && <FetchLoader />}
+
+      {receivedRequest.length === 0 && !fetchloader ? (
         <p className="text-sm text-gray-500">No received request</p>
       ) : (
         <div>

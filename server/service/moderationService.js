@@ -7,11 +7,14 @@ dotenv.config();
 
 const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API });
 
-export const moderateImage = async ({ postId, img, content, public_id }) => {
-  console.time("AI");
-  const interaction = await ai.interactions.create({
-    model: "gemini-3.5-flash-lite",
-    input: [
+export const moderatePost = async ({
+  postId,
+  img = null,
+  content = "",
+  public_id = "",
+}) => {
+  try {
+    let input = [
       {
         type: "text",
         text: `Moderate this student social app post.
@@ -30,35 +33,49 @@ export const moderateImage = async ({ postId, img, content, public_id }) => {
                 BLOCK if either violates these rules.
                 When uncertain, BLOCK.
 
-                POST TEXT: ${content}
+                POST TEXT: ${JSON.stringify(content)}
 
                 Return ONLY valid JSON:
                 {"flag":boolean,"action":"ALLOW"|"BLOCK","reason": (6-7 words)string|null}
               `,
       },
-      {
+    ];
+
+    if (img?.buffer) {
+      input.push({
         type: "image",
         data: img.buffer.toString("base64"),
         mime_type: img.mimetype,
-      },
-    ],
-  });
+      });
+    }
 
-  console.timeEnd("AI");
+    const interaction = await ai.interactions.create({
+      model: "gemini-3.5-flash-lite",
+      input,
+    });
 
-  // Safe Regex to extract only the JSON block (ignores extra markdown or text)
-  const jsonMatch = interaction.output_text.match(/\{[\s\S]*\}/);
+    const jsonMatch = interaction.output_text.match(/\{[\s\S]*\}/);
 
-  const AI_response = JSON.parse(jsonMatch[0]);
-  console.log(AI_response);
+    if (!jsonMatch) {
+      throw new Error("Invalid AI moderation response");
+    }
 
-  if (AI_response.flag !== false || AI_response.action !== "ALLOW") {
-    await cloudinary.uploader.destroy(public_id, { invalidate: true });
-    await userPost.findByIdAndDelete(postId);
+    const AI_response = JSON.parse(jsonMatch[0]);
+    console.log(AI_response);
+
+    if (AI_response.flag !== false || AI_response.action !== "ALLOW") {
+      if (public_id !== "") {
+        await cloudinary.uploader.destroy(public_id, { invalidate: true });
+      }
+      await userPost.findByIdAndDelete(postId);
+      return AI_response;
+    }
+
+    await userPost.findByIdAndUpdate(postId, { moderationStatus: "approved" });
+
     return AI_response;
+  } catch (error) {
+    console.error("Post Moderation Error:", error);
+    throw error;
   }
-
-  await userPost.findByIdAndUpdate(postId, { moderationStatus: "approved" });
-
-  return AI_response;
 };

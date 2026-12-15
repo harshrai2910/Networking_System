@@ -4,6 +4,7 @@ import { PostCard } from "./PostCard";
 import { getAllPostsFromServer } from "../../services/userPostLinkServices";
 import { Sm_loader } from "../Sm_Loader";
 import InfiniteScroll from "react-infinite-scroll-component";
+import FetchLoader from "../FetchLoader";
 
 export const ShowAllPost = ({ userData, AllPosts, setAllPosts }) => {
   const [skip, setSkip] = useState(5);
@@ -20,8 +21,6 @@ export const ShowAllPost = ({ userData, AllPosts, setAllPosts }) => {
     });
   };
 
-  console.log("All Post");
-
   useEffect(() => {
     if (AllPosts) {
       setAllPosts(AllPosts);
@@ -36,15 +35,7 @@ export const ShowAllPost = ({ userData, AllPosts, setAllPosts }) => {
           dataLength={AllPosts.length}
           next={handlefetchMore}
           hasMore={hasMore}
-          loader={
-            <div className="flex justify-center items-center mt-4">
-              <div className="inline-flex justify-center items-center space-x-2">
-                <div className="h-2 w-2 animate-bounce rounded-full bg-blue-600 [animation-duration:0.6s] [animation-delay:-0.3s]"></div>
-                <div className="h-2 w-2 animate-bounce rounded-full bg-blue-600 [animation-duration:0.6s] [animation-delay:-0.15s]"></div>
-                <div className="h-2 w-2 animate-bounce rounded-full bg-blue-600 [animation-duration:0.6s]"></div>
-              </div>
-            </div>
-          }
+          loader={<FetchLoader />}
         >
           {AllPosts?.map((post) => (
             <PostCard

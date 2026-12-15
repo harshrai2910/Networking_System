@@ -2,46 +2,53 @@ const { check, validationResult } = require("express-validator");
 const UserConnection = require("../model/userConnections");
 const UserPost = require("../model/userPost");
 const { uploadToCloudinary } = require("../service/cloudinaryService.js");
-const { moderateImage } = require("../service/moderationService.js");
+const { moderatePost } = require("../service/moderationService.js");
 const cloudinary = require("../config/cloudinary.js");
 
 exports.createPost = async (req, res, next) => {
   try {
-    if (!req.file) {
-      return res.status(400).json({ error: "Post Image not provided" });
+    const content = req.body.content?.trim();
+    const id = req.session.user.userId;
+
+    let postImage = "";
+    let postPublicId = "";
+
+    if (!content && !req.file) {
+      return res.status(400).json({
+        success: false,
+        message: "Please provide text or an image",
+      });
     }
 
-    const id = req.session.user.userId;
-    const { content } = req.body;
+    if (req.file) {
+      const cloudinaryResult = await uploadToCloudinary(
+        req.file.buffer,
+        "user_post_img",
+      );
 
-    console.time("cloudinary:");
-
-    const cloudinaryResult = await uploadToCloudinary(
-      req.file.buffer,
-      "user_post_img",
-    );
-    console.timeEnd("cloudinary:");
-
-    console.time("Database:");
+      postImage = cloudinaryResult.secure_url;
+      postPublicId = cloudinaryResult.public_id;
+    }
 
     const userPost = new UserPost({
       UserId: id,
       content,
-      postImage: cloudinaryResult.secure_url,
-      postPublicId: cloudinaryResult.public_id,
+      postImage,
+      postPublicId,
     });
 
     await userPost.save();
-    console.timeEnd("Database:");
 
-    moderateImage({
+    moderatePost({
       postId: userPost._id,
       img: req.file,
       content: content,
-      public_id: userPost.postPublicId,
+      public_id: postPublicId,
     });
 
-    return await res.status(200).json({ created: true });
+    return await res
+      .status(200)
+      .json({ success: true, message: "Post created successfully" });
   } catch (error) {
     console.error("Profile Completion Error:", error);
     return res
@@ -51,29 +58,71 @@ exports.createPost = async (req, res, next) => {
 };
 
 exports.getPosts = async (req, res, next) => {
-  const { userId } = req.params;
+  try {
+    const userId = req.session.user.userId;
 
-  const posts = await UserPost.find({ UserId: userId })
-    .populate("UserId")
-    .sort({ createdAt: -1 });
+    const posts = await UserPost.find({ UserId: userId })
+      .populate("UserId")
+      .sort({ createdAt: -1 });
 
-  return res.status(200).json({ post: posts });
+    res.status(200).json({ success: true, post: posts });
+  } catch (err) {
+    res.status(500).json({ success: false });
+  }
+};
+
+exports.OthersPost = async (req, res, next) => {
+  try {
+    const { id } = req.params;
+
+    const posts = await UserPost.find({ UserId: id })
+      .populate("UserId")
+      .sort({ createdAt: -1 });
+
+    res.status(200).json({ success: true, post: posts });
+  } catch {
+    res.status(500).json({ success: false });
+  }
 };
 
 exports.deletePost = async (req, res, next) => {
   try {
     const { delId } = req.body;
+    const userId = req.session.user.userId;
 
-    const post = await UserPost.findOne({ _id: delId });
-    const public_id = post.postPublicId;
+    if (!delId) {
+      return res.status(400).json({
+        success: false,
+        message: "Post ID is required",
+      });
+    }
 
-    await cloudinary.uploader.destroy(public_id, { invalidate: true });
+    const post = await UserPost.findOne({ _id: delId, UserId: userId });
 
-    await UserPost.findOneAndDelete({ _id: delId });
+    if (!post) {
+      return res
+        .status(400)
+        .json({ success: false, message: "Post ID is required" });
+    }
 
-    return res.status(201).json({ status: "post created" });
+    if (post.postPublicId) {
+      const public_id = post.postPublicId;
+      await cloudinary.uploader.destroy(public_id, { invalidate: true });
+    }
+
+    await post.deleteOne();
+
+    setTimeout(() => {
+      return res
+        .status(201)
+        .json({ success: true, status: "post deleted successfully" });
+    }, 2000);
   } catch (error) {
-    return res.status(500).json({ error });
+    console.error("Post Deletion Error:", error);
+
+    return res
+      .status(500)
+      .json({ success: false, message: "Error while deleting the post" });
   }
 };
 
@@ -130,10 +179,10 @@ exports.recordPostImpression = async (req, res, next) => {
   try {
     const { postId } = req.params;
     await UserPost.findByIdAndUpdate(postId, { $inc: { postImpression: 1 } });
-    return res.status(200).json({ flag: "success" });
+    return res.status(200).json({ success: true });
   } catch (err) {
     console.log(err);
-    return res.status(500).json({ err });
+    return res.status(500).json({ success: false });
   }
 };
 

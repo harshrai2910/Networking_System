@@ -17,7 +17,7 @@ export const Dashboard = ({ userData, profileAnalytics }) => {
 
   return (
     <>
-      <div className="flex items-center justify-center mt-15 mb-3">
+      <div className="flex items-center justify-center my-15">
         <motion.div
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}

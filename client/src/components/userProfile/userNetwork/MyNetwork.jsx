@@ -14,13 +14,16 @@ export const MyNetwork = () => {
   const [receivedRequest, setReceivedRequest] = useState([]);
   const [totalConnection, setTotalConnection] = useState([]);
   const [isloader, setIsloader] = useState(false);
+  const [fetchloader, setFetchloader] = useState(false);
 
   const fetchConnectionData = async () => {
+    setFetchloader(true);
     const connectionData = await getConnectionDataFromServer();
 
     setSentRequest(connectionData.sentRequest);
     setReceivedRequest(connectionData.receivedRequest);
     setTotalConnection(connectionData.totalConnection);
+    setFetchloader(false);
   };
 
   useEffect(() => {
@@ -49,12 +52,13 @@ export const MyNetwork = () => {
 
   return (
     <>
-      <div className="flex items-center justify-center mt-15">
+      <div className="flex items-center justify-center my-15">
         <div className="w-6xl grid grid-cols-1 md:grid-cols-8 md:gap-3 items-start">
           <div className="md:col-span-3 border border-slate-200 md:rounded-lg p-4 py-5 shadow-sm bg-white mb-3 ">
             <TotalConnection
               totalConnection={totalConnection}
               handleRemoveConnection={handleRemoveConnection}
+              fetchloader={fetchloader}
             />
           </div>
 
@@ -65,11 +69,12 @@ export const MyNetwork = () => {
               handleReject={handleReject}
               isloader={isloader}
               setIsloader={setIsloader}
+              fetchloader={fetchloader}
             />
           </div>
 
           <div className="md:col-span-2 border border-slate-200 md:rounded-lg px-4 py-5 shadow-sm bg-white mb-3 ">
-            <SentRequest sentRequest={sentRequest} />
+            <SentRequest sentRequest={sentRequest} fetchloader={fetchloader} />
           </div>
         </div>
       </div>

@@ -1,21 +1,37 @@
 import { ProfileServices } from "../../dashboard/profileService";
 import { ShowPost } from "./ShowPost";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { getPostFromServer } from "../../../services/userPostLinkServices";
 import { Analytics } from "../../dashboard/Analytics";
-import { useParams } from "react-router-dom";
 
 export const Post = ({ userData, posts, setPost, profileAnalytics }) => {
+  const [fetchloader, setFetchloader] = useState(false);
+
   useEffect(() => {
-    try {
-      getPostFromServer({ userId: userData._id }).then((result) => {
-        setPost(result?.post);
-      });
-    } catch (err) {
-      console.log(err);
-      setPost([]);
-    }
+    const fetchPosts = async () => {
+      setFetchloader(true);
+
+      try {
+        const result = await getPostFromServer();
+
+        if (result.success) {
+          setPost(result?.post);
+        } else {
+          setPost([]);
+          alert("Got error while loading the post");
+        }
+      } catch (err) {
+        console.error(err);
+        setPost([]);
+      } finally {
+        setFetchloader(false);
+      }
+    };
+
+    fetchPosts();
   }, []);
+
+  console.log(fetchloader);
 
   return (
     <>
@@ -27,8 +43,13 @@ export const Post = ({ userData, posts, setPost, profileAnalytics }) => {
             </div>
           </div>
           <div className="md:col-span-2">
-            <div className="md:border md:border-slate-200 md:rounded-lg md:p-6 md:shadow-sm shadow-xs md:bg-white bg-transparent mb-3">
-              <ShowPost userData={userData} posts={posts} setPost={setPost} />
+            <div className="md:border md:border-slate-200 md:rounded-lg md:p-6 md:shadow- md:bg-white mb-3">
+              <ShowPost
+                userData={userData}
+                posts={posts}
+                setPost={setPost}
+                fetchloader={fetchloader}
+              />
             </div>
           </div>
           <div className="hidden md:block md:col-span-1 sticky top-15 h-fit">

@@ -3,7 +3,7 @@ const mongoose = require("mongoose");
 const userPostSchema = new mongoose.Schema(
   {
     UserId: { type: mongoose.Schema.Types.ObjectId, ref: "userProfile" },
-    content: { type: String, required: true },
+    content: { type: String, trim: true, default: "" },
     postImage: { type: String, default: "" },
     postPublicId: { type: String, default: "" },
     likes: [{ type: mongoose.Schema.Types.ObjectId, ref: "userProfile" }],

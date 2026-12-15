@@ -1,18 +1,23 @@
 import React from "react";
 import ProfileImg from "../../../images/ProfileImg.png";
 import { Link } from "react-router-dom";
+import FetchLoader from "../../FetchLoader";
 
 export const TotalConnection = ({
   totalConnection,
   handleRemoveConnection,
+  fetchloader,
 }) => {
+  console.log(fetchloader);
   return (
     <>
       <h1 className="text-2xl font-medium mb-5">
         Total Connections ({totalConnection?.length || 0})
       </h1>
 
-      {totalConnection?.length === 0 ? (
+      {fetchloader && <FetchLoader />}
+
+      {totalConnection?.length === 0 && !fetchloader ? (
         <p className="text-sm text-gray-500">No connections yet</p>
       ) : (
         totalConnection.map((data, index) => (

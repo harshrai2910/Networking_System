@@ -1,9 +1,8 @@
-import { Link, NavLink } from "react-router-dom";
+import { Link, NavLink, useLocation } from "react-router-dom";
 import { GoHomeFill } from "react-icons/go";
 import { CgSearch } from "react-icons/cg";
 import { FaImages, FaUserFriends } from "react-icons/fa";
-import { IoCreate, IoClose, IoLogOutOutline } from "react-icons/io5";
-import { IoMdArrowDropdown } from "react-icons/io";
+import { IoCreate } from "react-icons/io5";
 import { Search } from "./search";
 import { useEffect, useState } from "react";
 import { postSearchFromServer } from "../../services/searchLinkServices";
@@ -17,27 +16,12 @@ const NAV_ITEMS = [
   { to: "/profile/post", label: "Posts", Icon: FaImages },
 ];
 
-export const Navbar = ({
-  isLogin,
-  handleLogout,
-  userData,
-  setSearchResultData,
-}) => {
+export const Navbar = ({ isLogin, userData, setSearchResultData }) => {
   const [typer, setTyper] = useState("");
   const [searchData, setSearchData] = useState([]);
-  const [isSidebarOpen, setIsSidebarOpen] = useState(false);
+  const { pathname } = useLocation();
 
   const avatar = userData?.profile || profileImg;
-  const closeSidebar = () => setIsSidebarOpen(false);
-
-  const handleSignOut = (event) => {
-    if (!window.confirm("Are you sure you want to sign out?")) {
-      event.preventDefault(); // stops the Link from navigating to "/"
-      return;
-    }
-    handleLogout(true);
-    closeSidebar();
-  };
 
   useEffect(() => {
     if (!typer.trim()) {
@@ -56,8 +40,10 @@ export const Navbar = ({
   return (
     <>
       {/* Top bar */}
-      <nav className="fixed top-0 left-0 w-full border-b border-slate-300 bg-white px-4 sm:px-6 lg:px-10 py-2 sm:py-1 z-50 shadow-xs">
-        <div className="max-w-6xl mx-auto flex items-center justify-between gap-2 md:gap-4">
+      <nav
+        className={`${pathname === "/profile" ? "hidden lg:block" : ""} fixed top-0 left-0 w-full border-b border-slate-300 bg-white px-4 sm:px-6 lg:px-10 py-2 sm:py-1 z-50 shadow-xs`}
+      >
+        <div className="max-w-6xl mx-auto flex items-center justify-between md:gap-4">
           {!isLogin && (
             <Link to="/">
               <div className="font-medium text-lg md:text-xl md:font-bold">
@@ -67,7 +53,7 @@ export const Navbar = ({
           )}
 
           {isLogin && (
-            <div className="relative w-full max-w-xs sm:max-w-md lg:max-w-lg">
+            <div className="relative w-full sm:max-w-md">
               <div className="flex items-center border border-slate-300 rounded-lg bg-slate-100 overflow-hidden">
                 <span className="px-3 text-gray-500">
                   <CgSearch />
@@ -93,52 +79,40 @@ export const Navbar = ({
 
           <div className="flex items-center justify-end gap-4 lg:gap-8 ml-auto">
             {isLogin ? (
-              <>
-                <div className="hidden lg:flex items-center gap-6">
-                  {NAV_ITEMS.map(({ to, label, Icon }) => (
-                    <NavLink
-                      key={to}
-                      to={to}
-                      className={({ isActive }) =>
-                        `flex flex-col items-center text-xs font-medium hover:text-black ${
-                          isActive ? "text-blue-600" : "text-gray-700"
-                        }`
-                      }
-                    >
-                      <Icon className="text-lg" />
-                      <span>{label}</span>
-                    </NavLink>
-                  ))}
-                </div>
+              <div className="hidden lg:flex items-center gap-6">
+                {NAV_ITEMS.map(({ to, label, Icon }) => (
+                  <NavLink
+                    key={to}
+                    to={to}
+                    className={({ isActive }) =>
+                      `flex flex-col items-center text-xs font-medium hover:text-black ${
+                        isActive ? "text-blue-600" : "text-gray-700"
+                      }`
+                    }
+                  >
+                    <Icon className="text-lg" />
+                    <span>{label}</span>
+                  </NavLink>
+                ))}
 
-                {/* Desktop: "Me" opens the sidebar */}
-                <button
-                  onClick={() => setIsSidebarOpen(true)}
-                  className="hidden lg:flex flex-col items-center"
+                {/* Desktop: "Me" opens the profile page */}
+                <NavLink
+                  to="/profile"
+                  end
+                  className={({ isActive }) =>
+                    `flex flex-col items-center text-xs font-medium hover:text-black ${
+                      isActive ? "text-blue-600" : "text-gray-700"
+                    }`
+                  }
                 >
                   <img
                     src={avatar}
-                    alt="Profile"
+                    alt=""
                     className="h-6 w-6 rounded-full object-cover border border-slate-200"
                   />
-                  <div className="flex items-center mt-0.5">
-                    <span className="text-xs text-gray-600 font-medium">
-                      Me
-                    </span>
-                    <IoMdArrowDropdown className="text-xs text-gray-600" />
-                  </div>
-                </button>
-
-                {/* Mobile: sign out sits in the top bar */}
-                <Link
-                  to="/"
-                  onClick={handleSignOut}
-                  aria-label="Sign out"
-                  className="lg:hidden p-2 text-2xl text-gray-600"
-                >
-                  <IoLogOutOutline />
-                </Link>
-              </>
+                  <span className="mt-0.5">Me</span>
+                </NavLink>
+              </div>
             ) : (
               <div className="flex items-center gap-3 md:gap-10">
                 <Link
@@ -161,20 +135,24 @@ export const Navbar = ({
 
       {/* Mobile bottom bar */}
       {isLogin && (
-        <nav className="lg:hidden fixed bottom-0 left-0 w-full bg-white border-t border-slate-300 z-40 pb-[env(safe-area-inset-bottom)]">
+        <nav className="lg:hidden fixed bottom-0 left-0 w-full bg-indigo-50 border-t border-slate-300 z-40 pb-[env(safe-area-inset-bottom)]">
           <div className="flex items-center justify-around h-14">
             {NAV_ITEMS.map(({ to, label, Icon }) => (
               <NavLink
                 key={to}
                 to={to}
                 aria-label={label}
-                className={({ isActive }) =>
-                  `flex flex-1 h-full items-center justify-center text-2xl ${
-                    isActive ? "text-gray-900" : "text-gray-500"
-                  }`
-                }
+                className="flex flex-1 h-full items-center justify-center text-gray-700 text-xl"
               >
-                <Icon />
+                {({ isActive }) => (
+                  <span
+                    className={`px-4 py-1.5 rounded-lg ${
+                      isActive ? "bg-gray-300 text-black" : "border-transparent"
+                    }`}
+                  >
+                    <Icon />
+                  </span>
+                )}
               </NavLink>
             ))}
 
@@ -196,61 +174,6 @@ export const Navbar = ({
             </NavLink>
           </div>
         </nav>
-      )}
-
-      {/* Desktop sidebar */}
-      {isLogin && (
-        <div className="hidden lg:block">
-          {isSidebarOpen && (
-            <div
-              onClick={closeSidebar}
-              className="fixed inset-0 bg-black/40 z-50"
-            />
-          )}
-
-          <div
-            className={`fixed top-0 right-0 h-full w-72 bg-white z-50 shadow-2xl transform transition-transform duration-300 ease-in-out ${
-              isSidebarOpen ? "translate-x-0" : "translate-x-full"
-            }`}
-          >
-            <div className="p-4 border-b border-slate-200 flex items-center justify-between bg-slate-50">
-              <Link
-                to="/profile"
-                onClick={closeSidebar}
-                className="flex items-center gap-3"
-              >
-                <img
-                  src={avatar}
-                  alt="Profile"
-                  className="h-10 w-10 rounded-full object-cover border border-slate-300"
-                />
-                <div className="flex flex-col">
-                  <span className="font-bold text-gray-800 text-sm">
-                    {userData?.firstName ?? userData?.username}
-                  </span>
-                  <span className="text-xs text-blue-600 hover:underline">
-                    View Profile
-                  </span>
-                </div>
-              </Link>
-              <button
-                onClick={closeSidebar}
-                aria-label="Close menu"
-                className="text-2xl text-gray-500 hover:text-gray-800 p-1 hover:bg-slate-200 rounded-md"
-              >
-                <IoClose />
-              </button>
-            </div>
-
-            <Link
-              to="/"
-              onClick={handleSignOut}
-              className="block px-6 py-3 text-sm text-red-600 hover:bg-red-50 font-medium"
-            >
-              Sign Out
-            </Link>
-          </div>
-        </div>
       )}
     </>
   );

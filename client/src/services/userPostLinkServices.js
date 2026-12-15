@@ -2,9 +2,22 @@ const API_URL = import.meta.env.VITE_API_URL;
 
 export const createPostFromServer = async (data) => {
   const formData = new FormData();
-  formData.append("content", data.content);
-  if (data.postImage && data.postImage[0]) {
-    formData.append("postImage", data.postImage[0]);
+  const content = data.content?.trim();
+  const postImage = data.postImage?.[0];
+
+  if (!content && !postImage) {
+    return {
+      success: false,
+      message: "Please add text or an image",
+    };
+  }
+
+  if (content) {
+    formData.append("content", data.content);
+  }
+
+  if (postImage) {
+    formData.append("postImage", postImage);
   }
 
   const response = await fetch(`${API_URL}/api/user/profile/create-post`, {
@@ -16,8 +29,16 @@ export const createPostFromServer = async (data) => {
   return await response.json();
 };
 
-export const getPostFromServer = async ({ userId }) => {
-  const response = await fetch(`${API_URL}/api/user/profile/posts/${userId}`, {
+export const getPostFromServer = async () => {
+  const response = await fetch(`${API_URL}/api/user/profile/posts`, {
+    credentials: "include",
+  });
+
+  return await response.json();
+};
+
+export const getOthersPostFromServer = async ({ id }) => {
+  const response = await fetch(`${API_URL}/api/user/profile/posts/${id}`, {
     credentials: "include",
   });
 

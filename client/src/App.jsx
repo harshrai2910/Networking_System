@@ -83,7 +83,6 @@ function App() {
         <>
           <Navbar
             isLogin={isLogin}
-            handleLogout={handleLogout}
             userData={userData}
             popupRef={popupRef}
             setSearchResultData={setSearchResultData}
@@ -110,6 +109,7 @@ function App() {
                       setUserData={setUserData}
                       posts={posts}
                       profileAnalytics={profileAnalytics}
+                      handleLogout={handleLogout}
                     />
                   }
                 />

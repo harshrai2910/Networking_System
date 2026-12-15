@@ -11,11 +11,8 @@ userPostRouter.post(
   userPostController.createPost,
 );
 
-userPostRouter.get(
-  "/profile/posts/:userId",
-  isAuth,
-  userPostController.getPosts,
-);
+userPostRouter.get("/profile/posts", isAuth, userPostController.getPosts);
+userPostRouter.get("/profile/posts/:id", isAuth, userPostController.OthersPost);
 
 userPostRouter.delete(
   "/profile/post/delete",

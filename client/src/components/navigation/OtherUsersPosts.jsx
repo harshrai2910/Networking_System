@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { ProfileServices } from "../dashboard/profileService";
 import { motion } from "motion/react";
-import { getPostFromServer } from "../../services/userPostLinkServices";
+import { getOthersPostFromServer } from "../../services/userPostLinkServices";
 import { useParams } from "react-router-dom";
 import { ShowAllPost } from "../dashboard/showAllPost";
 
@@ -11,7 +11,7 @@ const OtherUsersPosts = () => {
 
   useEffect(() => {
     try {
-      getPostFromServer({ userId: otherUserId }).then((result) => {
+      getOthersPostFromServer({ id: otherUserId }).then((result) => {
         setOtherUserPost(result?.post);
       });
     } catch (err) {

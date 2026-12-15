@@ -2,9 +2,11 @@ import { HiPencil } from "react-icons/hi2";
 import { useState } from "react";
 import { EditProfile } from "./EditProfile";
 import { ReduceContent } from "./ReduceContent";
+import Settings from "../Settings";
 
-export const UserProfile = ({ userData, setUserData }) => {
+export const UserProfile = ({ userData, setUserData, handleLogout }) => {
   const [profileEdit, showProfileEdit] = useState(false);
+  const [SidebarOpen, setSidebarOpen] = useState(false);
 
   if (!userData || Object.keys(userData).length === 0) return null;
 
@@ -30,9 +32,30 @@ export const UserProfile = ({ userData, setUserData }) => {
         <button
           onClick={() => showProfileEdit(true)}
           aria-label="Edit profile"
-          className="absolute right-0 top-0 flex border-none p-2 items-center justify-center rounded-full transition-all duration-200 hover:bg-gray-200 active:scale-95"
+          className="absolute right-10 top-0 flex border-none p-2 items-center justify-center rounded-full transition-all duration-200 hover:bg-gray-200 active:scale-95"
         >
           <HiPencil className="text-xl" />
+        </button>
+        <button
+          to="setting"
+          onClick={() => setSidebarOpen(true)}
+          className="absolute right-0 top-0 flex border-none p-2 items-center justify-center rounded-full transition-all duration-200 hover:bg-gray-200 active:scale-95"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            className="lucide lucide-settings preview-icon"
+          >
+            <path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915" />
+            <circle cx="12" cy="12" r="3" />
+          </svg>
         </button>
 
         <div className="flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
@@ -123,6 +146,12 @@ export const UserProfile = ({ userData, setUserData }) => {
           setUserData={setUserData}
         />
       )}
+
+      <Settings
+        SidebarOpen={SidebarOpen}
+        onClose={() => setSidebarOpen(false)}
+        handleLogout={handleLogout}
+      />
     </>
   );
 };

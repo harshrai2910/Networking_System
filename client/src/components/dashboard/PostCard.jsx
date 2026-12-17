@@ -3,7 +3,6 @@ import {
   postImpressionFromServer,
   putLikesFromServer,
 } from "../../services/userPostLinkServices";
-import { postfollowRequestFromServer } from "../../services/networkLinkServices";
 import { GoShieldCheck } from "react-icons/go";
 import { FaRegCommentDots } from "react-icons/fa";
 import { RiSendPlaneFill } from "react-icons/ri";
@@ -44,10 +43,6 @@ export const PostCard = ({ post, userData, setAllPosts }) => {
         ),
       );
     }
-  };
-
-  const handleFollow = async (userId) => {
-    await postfollowRequestFromServer({ receiverId: userId });
   };
 
   useEffect(() => {
@@ -128,16 +123,6 @@ export const PostCard = ({ post, userData, setAllPosts }) => {
                   {createdAt}
                 </p>
               </div>
-            </div>
-            <div>
-              {userData._id !== post.UserId._id && (
-                <button
-                  onClick={() => handleFollow(post.UserId._id)}
-                  className="text-blue-500 font-bold flex gap-1 items-center cursor-pointer"
-                >
-                  {post.isFollowing ? "Following" : "Follow"}
-                </button>
-              )}
             </div>
           </div>
 

@@ -47,7 +47,7 @@ export const CreatePost = ({ setPost, userData }) => {
     <div className="flex items-start justify-center min-h-full px-0 md:px-4 mt-6 sm:mt-15 mb-13">
       <div className="w-full max-w-2xl bg-white md:rounded-lg md:shadow-lg border border-gray-200 overflow-hidden">
         {/* Header */}
-        <div className="px-5 py-4 pt-10 sm:pt-4 border-b border-gray-100 bg-blue-50/70">
+        <div className="px-5 py-4 pt-12 sm:pt-4 border-b border-gray-100 bg-blue-50/70">
           <h1 className="text-xl md:text-2xl font-bold text-gray-800">
             Create Post
           </h1>

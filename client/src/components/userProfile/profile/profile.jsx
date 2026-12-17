@@ -17,7 +17,7 @@ export const Profile = ({
   const skills = userData.skills;
   const achievement = userData.achievements;
   return (
-    <div className="flex justify-center md:px-3 sm:px-6 lg:px-8 mt-2 lg:mt-15 mb-15">
+    <div className="flex justify-center md:px-3 sm:px-6 lg:px-8 mt-2 lg:mt-15 mb-18">
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}

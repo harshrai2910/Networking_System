@@ -8,10 +8,7 @@ import { BiSolidLike } from "react-icons/bi";
 import profileImg from "../../../images/ProfileImg.png";
 import { Sm_loader } from "../../Sm_Loader";
 
-import {
-  deletePostFromServer,
-  getPostFromServer,
-} from "../../../services/userPostLinkServices";
+import { deletePostFromServer } from "../../../services/userPostLinkServices";
 import { PostContent } from "../../dashboard/PostContent";
 import FetchLoader from "../../FetchLoader";
 
@@ -45,7 +42,7 @@ export const ShowPost = ({ userData, posts, setPost, fetchloader }) => {
       <div className="flex flex-col md:gap-4 gap-2">
         <h1 className="font-medium text-xl hidden md:block">All Activity</h1>
 
-        {fetchloader && <FetchLoader />}
+        {/* {fetchloader && <FetchLoader />} */}
 
         {posts?.length === 0 && !fetchloader && (
           <div>

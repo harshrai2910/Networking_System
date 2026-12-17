@@ -20,11 +20,21 @@ networkRouter.patch(
   networkController.patchRejectedRequestData,
 );
 
+networkRouter.delete(
+  "/myNetwork/:id/withdraw",
+  networkController.withdrawRequest,
+);
+
 networkRouter.patch(
   "/myNetwork/:id/removeConnection",
   networkController.removeConnectedUser,
 );
 
-networkRouter.get("/myNetwork/:id/status", networkController.getNetworkStatus);
+networkRouter.get(
+  "/myNetwork/:id/status",
+  isAuth,
+  networkController.getNetworkStatus,
+);
+networkRouter.get("/explore/peoples", isAuth, networkController.explorePeoples);
 
 module.exports = networkRouter;

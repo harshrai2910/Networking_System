@@ -37,6 +37,15 @@ export const patchIsRejectedFromServer = async (id) => {
     method: "PATCH",
     credentials: "include",
   });
+  return await response.json();
+};
+
+export const withdrawRequestFromServer = async (id) => {
+  const response = await fetch(`${API_URL}/api/user/myNetwork/${id}/withdraw`, {
+    method: "DELETE",
+    credentials: "include",
+  });
+  return await response.json();
 };
 
 export const patchRemovedUserFromServer = async (id) => {
@@ -51,6 +60,14 @@ export const patchRemovedUserFromServer = async (id) => {
 
 export const getNetworkStatusFromServer = async ({ id }) => {
   const response = await fetch(`${API_URL}/api/user/myNetwork/${id}/status`, {
+    credentials: "include",
+  });
+
+  return await response.json();
+};
+
+export const getPeoplesFromServer = async () => {
+  const response = await fetch(`${API_URL}/api/user/explore/peoples`, {
     credentials: "include",
   });
 

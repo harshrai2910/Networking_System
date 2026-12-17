@@ -1,4 +1,5 @@
 const UserConnection = require("../model/userConnections");
+const User = require("../model/user");
 
 exports.postRequestToConnect = async (req, res, _) => {
   try {
@@ -24,14 +25,11 @@ exports.postRequestToConnect = async (req, res, _) => {
 
       await userNetwork.save();
       return res.status(200).json({ status: "pending" });
-    } else if (connection.status == "accepted") {
-      await UserConnection.findByIdAndDelete(connection._id);
-      return res.status(200).json({ status: "none" });
-    } else if (connection.status === "pending") {
-      return res.status(200).json({ status: "pending" });
     }
+
+    return res.status(200).json({ status: "none" });
   } catch (err) {
-    console.log("error while following, error: ", err);
+    console.error("error while following, error: ", err);
     return res.status(500).json({ status: "can't send invite" });
   }
 };
@@ -40,20 +38,28 @@ exports.getConnectionData = async (req, res, next) => {
   try {
     const currentUserId = req.session.user.userId;
 
-    const sentRequest = await UserConnection.find({
-      sender: currentUserId,
-      status: "pending",
-    }).populate("receiver");
+    const [sentRequest, receivedRequest, totalConnection] = await Promise.all([
+      UserConnection.find({
+        sender: currentUserId,
+        status: "pending",
+      })
+        .populate("receiver")
+        .lean(),
 
-    const receivedRequest = await UserConnection.find({
-      receiver: currentUserId,
-      status: "pending",
-    }).populate("sender");
+      UserConnection.find({
+        receiver: currentUserId,
+        status: "pending",
+      })
+        .populate("sender")
+        .lean(),
 
-    const totalConnection = await UserConnection.find({
-      status: "accepted",
-      $or: [{ sender: currentUserId }, { receiver: currentUserId }],
-    }).populate("sender receiver");
+      UserConnection.find({
+        status: "accepted",
+        $or: [{ sender: currentUserId }, { receiver: currentUserId }],
+      })
+        .populate("sender receiver")
+        .lean(),
+    ]);
 
     const Connections = totalConnection.map((data) => {
       const connectedUser =
@@ -117,6 +123,27 @@ exports.patchRejectedRequestData = async (req, res, _) => {
   }
 };
 
+exports.withdrawRequest = async (req, res, next) => {
+  try {
+    const receiverId = req.params.id;
+    const connection = await UserConnection.findOneAndDelete({
+      receiver: receiverId,
+      status: "pending",
+    });
+
+    if (!connection) {
+      res.status(400).json({ success: false, message: "connetion not found" });
+    }
+
+    res
+      .status(200)
+      .json({ success: true, message: "withdraw pending request" });
+  } catch (error) {
+    conosle.error(error);
+    res.status(500).json({ success: false, message: "Internal server error" });
+  }
+};
+
 exports.removeConnectedUser = async (req, res, next) => {
   const currentUserId = req.session.user.userId;
   const targetUserId = req.params.id;
@@ -153,11 +180,24 @@ exports.getNetworkStatus = async (req, res, next) => {
     }
 
     if (connection.status === "pending") {
-      return res.json({ relationship: "Pending" });
+      const iSender = connection.sender.toString() === currentUserId;
+      return res.json({ relationship: iSender ? "Pending" : "Respond" });
     }
   } catch (error) {
     res
       .status(500)
       .json({ error: "error occured while fetching network status" });
+  }
+};
+
+exports.explorePeoples = async (req, res, next) => {
+  try {
+    const id = req.session.user.userId;
+    const users = await User.find({ _id: { $ne: id } });
+    res.status(200).json({ success: true, users });
+  } catch (err) {
+    res
+      .status(500)
+      .json({ success: false, message: "Error occured, try later" });
   }
 };

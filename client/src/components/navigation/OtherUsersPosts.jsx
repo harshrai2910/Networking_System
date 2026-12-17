@@ -15,7 +15,7 @@ const OtherUsersPosts = () => {
         setOtherUserPost(result?.post);
       });
     } catch (err) {
-      console.log(err);
+      console.error(err);
       setOtherUserPost([]);
     }
   }, [otherUserId]);

@@ -5,6 +5,8 @@ import {
   updateSkillFromServer,
 } from "../../../services/userLinkServices";
 import { useEffect, useRef, useState } from "react";
+import { IoAdd } from "react-icons/io5";
+import { IoBookmarkOutline } from "react-icons/io5";
 
 export const Skills = ({ skills }) => {
   const [editSkill, setEditSkill] = useState(false);
@@ -93,16 +95,17 @@ export const Skills = ({ skills }) => {
               <button
                 type="button"
                 onClick={() => handleEditSkills()}
-                className="border-none px-3 py-1 cursor-pointer bg-blue-500 text-white rounded-lg"
+                className="border-none p-2 cursor-pointer bg-blue-600 hover:bg-blue-700 active:scale-95 transition-colors text-white rounded-full"
               >
-                Add
+                <IoAdd />
               </button>
+
               <button
                 type="button"
                 onClick={() => saveEditedSkill()}
-                className="border-none px-3 py-1 cursor-pointer bg-yellow-500 text-white rounded-lg"
+                className="border-none p-2 cursor-pointer bg-slate-800 hover:bg-slate-900 active:scale-95 transition-colors text-white rounded-full"
               >
-                Save
+                <IoBookmarkOutline />
               </button>
             </div>
           </form>

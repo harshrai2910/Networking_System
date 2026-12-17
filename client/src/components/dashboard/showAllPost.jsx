@@ -2,7 +2,6 @@ import { useState } from "react";
 import { useEffect } from "react";
 import { PostCard } from "./PostCard";
 import { getAllPostsFromServer } from "../../services/userPostLinkServices";
-import { Sm_loader } from "../Sm_Loader";
 import InfiniteScroll from "react-infinite-scroll-component";
 import FetchLoader from "../FetchLoader";
 

@@ -1,10 +1,8 @@
 import { useRef, useState } from "react";
 import { HiPencil } from "react-icons/hi2";
-import { IoAdd } from "react-icons/io5";
-import { FaSave } from "react-icons/fa";
 import { RxCross2 } from "react-icons/rx";
-import { IoIosAdd } from "react-icons/io";
-
+import { IoAdd } from "react-icons/io5";
+import { IoBookmarkOutline } from "react-icons/io5";
 import { languageDataFromServer } from "../../../services/userLinkServices";
 import { useEffect } from "react";
 
@@ -87,17 +85,18 @@ export const Language = ({ userData }) => {
                 />
                 <button
                   type="button"
-                  onClick={() => handleLangClick()}
-                  className="border-none p-2 cursor-pointer bg-blue-500 text-white rounded-full"
+                  onClick={() => handleEditSkills()}
+                  className="border-none p-2 cursor-pointer bg-blue-600 hover:bg-blue-700 active:scale-95 transition-colors text-white rounded-full"
                 >
                   <IoAdd />
                 </button>
+
                 <button
                   type="button"
-                  onClick={() => saveLanguage()}
-                  className="border-none p-2 bg-yellow-500 text-white cursor-pointer rounded-full"
+                  onClick={() => saveEditedSkill()}
+                  className="border-none p-2 cursor-pointer bg-slate-800 hover:bg-slate-900 active:scale-95 transition-colors text-white rounded-full"
                 >
-                  <FaSave />
+                  <IoBookmarkOutline />
                 </button>
               </div>
             </form>

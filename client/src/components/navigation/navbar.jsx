@@ -135,19 +135,19 @@ export const Navbar = ({ isLogin, userData, setSearchResultData }) => {
 
       {/* Mobile bottom bar */}
       {isLogin && (
-        <nav className="lg:hidden fixed bottom-0 left-0 w-full bg-indigo-50 border-t border-slate-300 z-40 pb-[env(safe-area-inset-bottom)]">
+        <nav className="lg:hidden fixed bottom-2 inset-x-2 bg-indigo-100 border border-indigo-200 rounded-full z-40 pb-[env(safe-area-inset-bottom)]">
           <div className="flex items-center justify-around h-14">
             {NAV_ITEMS.map(({ to, label, Icon }) => (
               <NavLink
                 key={to}
                 to={to}
                 aria-label={label}
-                className="flex flex-1 h-full items-center justify-center text-gray-700 text-xl"
+                className="flex flex-1 h-full items-center justify-center  text-xl"
               >
                 {({ isActive }) => (
                   <span
-                    className={`px-4 py-1.5 rounded-lg ${
-                      isActive ? "bg-gray-300 text-black" : "border-transparent"
+                    className={`px-4 py-1.5 rounded-full ${
+                      isActive ? "bg-white text-gray-900" : "text-gray-700"
                     }`}
                   >
                     <Icon />

@@ -35,7 +35,7 @@ export const Post = ({ userData, posts, setPost, profileAnalytics }) => {
 
   return (
     <>
-      <div className="flex items-center justify-center mt-15">
+      <div className="flex items-center justify-center my-15">
         <div className="w-6xl grid grid-cols-1 md:grid-cols-4 md:gap-4">
           <div className="hidden md:block md:col-span-1 sticky top-15 h-fit">
             <div className="border border-slate-200 rounded-lg p-6 shadow-sm bg-white mb-3">

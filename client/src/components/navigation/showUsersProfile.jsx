@@ -2,12 +2,13 @@ import { motion } from "motion/react";
 import { useEffect, useState } from "react";
 import { BsLinkedin } from "react-icons/bs";
 import { FaArrowRight, FaGithub, FaTwitter } from "react-icons/fa6";
-import { Link, useParams } from "react-router-dom";
+import { Link, Navigate, useParams, useNavigate } from "react-router-dom";
 import { getSearchResultFromServer } from "../../services/searchLinkServices";
 import ProfileImg from "../../images/ProfileImg.png";
 import {
   getNetworkStatusFromServer,
   postfollowRequestFromServer,
+  withdrawRequestFromServer,
 } from "../../services/networkLinkServices";
 
 export const UserSearchProfile = ({
@@ -15,6 +16,7 @@ export const UserSearchProfile = ({
   setSearchResultData,
 }) => {
   const { userId } = useParams();
+  const navigate = useNavigate();
   const [relationship, setRelationship] = useState("Connect");
 
   useEffect(() => {
@@ -27,11 +29,24 @@ export const UserSearchProfile = ({
   }, []);
 
   const handleFollow = async (receiverId) => {
-    postfollowRequestFromServer({ receiverId }).then((d) => {
-      getNetworkStatusFromServer({ id: userId }).then((data) => {
-        setRelationship(data.relationship);
+    if (relationship === "Pending") {
+      const status = confirm("Want to remove the connection");
+      if (status) {
+        const response = await withdrawRequestFromServer(receiverId);
+        if (response.success) {
+          setRelationship("Connect");
+        } else {
+          alert("Something went wrong! try later");
+        }
+      }
+      console.log(status);
+    } else if (relationship === "Connected") {
+      navigate("/profile/myNetwork?tab=connections");
+    } else {
+      postfollowRequestFromServer({ receiverId }).then((d) => {
+        setRelationship("Pending");
       });
-    });
+    }
   };
 
   const Links = [
@@ -87,12 +102,22 @@ export const UserSearchProfile = ({
                   </div>
                 </div>
                 <div className="h-full flex justify-center items-center">
-                  <button
-                    className={`border px-5 py-1 w-full rounded-sm ${relationship === "Pending" ? "bg-yellow-500" : "bg-blue-500"} text-white cursor-pointer`}
-                    onClick={() => handleFollow(searchResultData._id)}
-                  >
-                    {relationship}
-                  </button>
+                  {relationship === "Respond" ? (
+                    <Link
+                      to="/profile/myNetwork?tab=received"
+                      className="border px-5 py-1 w-full rounded-sm cursor-pointer bg-blue-500 text-white"
+                    >
+                      Respond
+                    </Link>
+                  ) : (
+                    <button
+                      className={`border px-5 py-1 w-full rounded-sm cursor-pointer
+                      ${relationship === "Pending" ? "bg-blue-100 text-blue-500 border-none" : "bg-blue-500 text-white"}`}
+                      onClick={() => handleFollow(searchResultData._id)}
+                    >
+                      {relationship}
+                    </button>
+                  )}
                 </div>
               </div>
               <div className="border-t border-slate-300 my-4 "></div>

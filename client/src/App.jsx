@@ -58,6 +58,7 @@ function App() {
     const result = await logoutFromServer();
     if (result) {
       setIsLogin(false);
+      navigate("/login");
     }
   };
 

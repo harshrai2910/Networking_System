@@ -36,5 +36,6 @@ networkRouter.get(
   networkController.getNetworkStatus,
 );
 networkRouter.get("/explore/peoples", isAuth, networkController.explorePeoples);
+networkRouter.get("/multuals", networkController.mutualConnections);
 
 module.exports = networkRouter;

@@ -7,8 +7,8 @@ exports.postSignup = [
     .trim()
     .notEmpty()
     .withMessage("username is required")
-    .isLength({ min: 3, max: 30 })
-    .withMessage("username should be between 3 and 30 characters"),
+    .isLength({ min: 3, max: 10 })
+    .withMessage("username should be between 3 and 10 characters"),
 
   check("email").trim().isEmail().withMessage("enter a valid email"),
 

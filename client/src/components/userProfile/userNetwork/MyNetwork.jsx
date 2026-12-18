@@ -137,8 +137,7 @@ export const MyNetwork = () => {
           </div>
 
           <div className="w-full bg-white py-5 px-3 rounded-lg shadow-sm border border-slate-200">
-            {tab === "explore" && <p>Pending...</p>}
-            {/* <ExplorePeople /> */}
+            {tab === "explore" && <ExplorePeople />}
             {tab === "connections" && (
               <TotalConnection
                 totalConnection={totalConnection}

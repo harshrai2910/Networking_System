@@ -85,7 +85,7 @@ export const Language = ({ userData }) => {
                 />
                 <button
                   type="button"
-                  onClick={() => handleEditSkills()}
+                  onClick={() => handleLangClick()}
                   className="border-none p-2 cursor-pointer bg-blue-600 hover:bg-blue-700 active:scale-95 transition-colors text-white rounded-full"
                 >
                   <IoAdd />
@@ -93,7 +93,7 @@ export const Language = ({ userData }) => {
 
                 <button
                   type="button"
-                  onClick={() => saveEditedSkill()}
+                  onClick={() => saveLanguage()}
                   className="border-none p-2 cursor-pointer bg-slate-800 hover:bg-slate-900 active:scale-95 transition-colors text-white rounded-full"
                 >
                   <IoBookmarkOutline />

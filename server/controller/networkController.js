@@ -201,3 +201,53 @@ exports.explorePeoples = async (req, res, next) => {
       .json({ success: false, message: "Error occured, try later" });
   }
 };
+
+exports.mutualConnections = async (req, res, next) => {
+  // temp id's
+  const userId = "6ab8ec58851c648478c5bcba";
+  const targetIds = [
+    "6ae9f825fafe429e61afc181",
+    "6aea0c3b39fb354347d8ace2",
+    "6aea0e46015eb5b3f37b8284",
+  ];
+
+  const Connections = await UserConnection.find({
+    status: "accepted",
+    $or: [{ sender: userId }, { receiver: userId }],
+  })
+    .select("sender receiver")
+    .lean();
+
+  const myConnections = new Set(
+    Connections.map((conn) =>
+      String(conn.sender) === String(userId)
+        ? String(conn.receiver)
+        : String(conn.sender),
+    ),
+  );
+
+  const targetConnection = await UserConnection.find({
+    status: "accepted",
+    $or: [{ sender: { $in: targetIds } }, { receiver: { $in: targetIds } }],
+  })
+    .select("sender receiver")
+    .lean();
+
+  const mutualCounts = {};
+
+  for (const conn of targetConnection) {
+    const sender = String(conn.sender);
+    const receiver = String(conn.receiver);
+
+    if (myConnections.has(sender)) {
+      mutualCounts[receiver] = (mutualCounts[receiver] || 0) + 1;
+    }
+    if (myConnections.has(receiver)) {
+      mutualCounts[sender] = (mutualCounts[sender] || 0) + 1;
+    }
+  }
+
+  console.log(mutualCounts);
+
+  res.json({ mutualCounts });
+};
